@@ -25,6 +25,10 @@
   "publisher": "frenco",
   "main": "./dist/extension.js",
   "browser": "./dist/browser.js",
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "bun run test/run.ts",
@@ -53,6 +57,11 @@
     "configuration": {
       "title": "VSCode Vercel",
       "properties": {
+        "vercel.authentication.redirectUri": {
+          "markdownDescription": "OAuth callback URL to use instead of the built-in one. Set this in browser-hosted editors such as code-server when `vscode://` callbacks cannot reach the editor. The URL must match the Redirect URL configured for the Vercel integration.",
+          "type": "string",
+          "default": ""
+        },
         "vercel.files.exclude": {
           "markdownDescription": "Configure glob patterns to exclude projects from. Inherits all glob patterns from the [Files: Exclude]() setting.",
           "type": "array",
@@ -92,6 +101,11 @@
         "category": "Vercel",
         "command": "vercel.signOut",
         "title": "Sign Out of Vercel"
+      },
+      {
+        "category": "Vercel",
+        "command": "vercel.copyOAuthCallbackUrl",
+        "title": "Copy OAuth Callback URL"
       },
       {
         "category": "Vercel",

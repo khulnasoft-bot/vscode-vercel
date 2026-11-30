@@ -1,5 +1,6 @@
 import * as vscode from 'vscode'
 import {AuthenticationMethod} from '../constants'
+import {isOAuthAvailable} from '../utils/oauth'
 import {showQuickPick} from './show-quickpick'
 
 type AuthMethodQuickPickItem = vscode.QuickPickItem & {method?: AuthenticationMethod}
@@ -18,10 +19,7 @@ export async function showAuthenticationQuickPick() {
     },
   ]
 
-  // Vercel integrations can only have one redirect URI. Therefore only show OAuth option if
-  // uriScheme matches REDIRECT_URI's scheme.
-  const isOAuthAvailable = process.env.REDIRECT_URI.startsWith(vscode.env.uriScheme)
-  if (isOAuthAvailable) {
+  if (isOAuthAvailable()) {
     items.unshift(
       {
         kind: vscode.QuickPickItemKind.Separator,

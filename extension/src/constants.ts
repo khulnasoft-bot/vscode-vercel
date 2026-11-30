@@ -19,6 +19,7 @@ export const enum CommandId {
   // Authentication
   SignIn = 'vercel.signIn',
   SignOut = 'vercel.signOut',
+  CopyOAuthCallbackUrl = 'vercel.copyOAuthCallbackUrl',
   // Shared
   SwitchFocusedProject = 'vercel.switchFocusedProject',
   LinkWorkspaceToProject = 'vercel.linkWorkspaceToProject',
@@ -44,6 +45,7 @@ export const enum CommandId {
 }
 
 export const enum ConfigId {
+  AuthenticationRedirectUri = 'vercel.authentication.redirectUri',
   FilesExclude = 'vercel.files.exclude',
   LogsAutoRefresh = 'vercel.logs.autorefresh',
   ChecksAutoRefresh = 'vercel.checks.autorefresh',

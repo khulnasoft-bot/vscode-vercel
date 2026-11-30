@@ -6,6 +6,7 @@ import {showAuthenticationQuickPick} from '../quickpicks/show-authentication-qui
 import {CustomAuthenticationSession, VercelRedirectUriResponseQuery} from '../types'
 import {fileExists, getDataDir, readJsonFile, isValidAuthJson} from '../utils'
 import {crypto} from '../utils/node'
+import {getRedirectUri} from '../utils/oauth'
 import {VercelApiClient} from '../vercel-api-client'
 import {CustomUriHandler} from './custom-uri-handler'
 
@@ -195,7 +196,7 @@ export class VercelAuthenticationProvider implements vscode.AuthenticationProvid
           }
 
           // Exchange code to get token.
-          const accessToken = await this.vercelApi.exchangeAccessToken(query.code)
+          const accessToken = await this.vercelApi.exchangeAccessToken(query.code, getRedirectUri())
           if (!accessToken) {
             throw new Error('Missing `access_token` from authentication response.')
           }

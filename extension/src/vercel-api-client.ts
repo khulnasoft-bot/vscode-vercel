@@ -27,12 +27,12 @@ export class VercelApiClient {
   private readonly baseUrl = 'https://api.vercel.com'
   private readonly logger = new Logger(VercelApiClient.name)
 
-  async exchangeAccessToken(code: string) {
+  async exchangeAccessToken(code: string, redirectUri = process.env.REDIRECT_URI) {
     const body = new URLSearchParams()
     body.append('code', code)
     body.append('client_id', process.env.CLIENT_ID)
     body.append('client_secret', process.env.CLIENT_SECRET)
-    body.append('redirect_uri', process.env.REDIRECT_URI)
+    body.append('redirect_uri', redirectUri)
 
     const json = await this.doFetch<VercelApiClient.ExchangeAccessTokenResponse>({
       method: 'POST',

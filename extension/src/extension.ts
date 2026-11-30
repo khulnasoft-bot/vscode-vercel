@@ -4,6 +4,7 @@ import {Extension} from './lib'
 import {logAndShowErrorMessage} from './utils/errors'
 
 import {BootstrapExtension} from './bootstrap-extension'
+import {CopyOAuthCallbackUrlCommand} from './commands/copy-oauth-callback-url-command'
 import {LinkFolderToProjectCommand} from './commands/link-folder-to-project-command'
 import {LinkWorkspaceToProjectCommand} from './commands/link-workspace-to-project-command'
 import {PullEnvsCommand} from './commands/pull-envs-command'
@@ -49,6 +50,7 @@ const extension = new Extension({
     AuthenticationStateProvider,
     SignInCommand,
     SignOutCommand,
+    CopyOAuthCallbackUrlCommand,
     // Projects
     FoldersStateProvider,
     FileWatchersStateProvider,

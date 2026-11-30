@@ -17,7 +17,7 @@ The extension integrates seamlessly with the Vercel CLI. Deployments are display
 - [**Seamless Authentication**](#seamless-authentication) &mdash; Multiple authentication options including OAuth, access tokens, or Vercel CLI.
 - [**And more...**](#more) &mdash; At-a-glance deployment info on status bar, `vercel.json` file validations, and more.
 
-All these features are designed to work in all VSCode based editors such as VSCode Insiders, VSCodium, vscode.dev, and GitHub Codespaces.
+All these features are designed to work in all VSCode based editors such as VSCode Insiders, VSCodium, vscode.dev, GitHub Codespaces, and code-server.
 
 ### Monitor Deployments
 
@@ -48,6 +48,16 @@ We support multiple methods for authenticating the extension. Vercel OAuth integ
 > Certain features will be unavailable based on the authentication method chosen. For example, linking to projects from other teams is only possible if you authenticate using a custom access token or the Vercel CLI.
 
 If you're a VSCode extension developer, you can also use the extension as a dependency to enable Vercel authentication within your extension.
+
+### Code-server
+
+The extension runs in code-server's Node.js extension host, so projects, deployments, and files work the same way as in the desktop editor. Install the VSIX on the machine running code-server and reload the browser window:
+
+```sh
+code-server --install-extension /path/to/vscode-vercel.vsix
+```
+
+Sign in with an access token, or use the token already stored by the Vercel CLI on the code-server machine. OAuth uses a `vscode://` callback by default, which a browser cannot route back to code-server. To enable OAuth, run **Vercel: Copy OAuth Callback URL**, register the copied URL as the Redirect URL of your Vercel integration, and set `vercel.authentication.redirectUri` to the same URL.
 
 ### More
 
