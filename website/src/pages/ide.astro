@@ -1,0 +1,24 @@
+---
+import BrowserIde from '../components/BrowserIde'
+import InlineStyles from '../components/InlineStyles.astro'
+import MetaTags from '../components/MetaTags.astro'
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <MetaTags
+      path="/ide"
+      title="Browser IDE — VSCode Vercel"
+      description="A browser-based coding workspace with a Vercel deployment handoff."
+      ogImage="/og-dark.png"
+    />
+    <InlineStyles />
+  </head>
+  <body class="m-0 bg-[#101114] text-[#e7e8eb] font-mono">
+    <BrowserIde client:load />
+  </body>
+</html>
